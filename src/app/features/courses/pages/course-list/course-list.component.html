@@ -1,0 +1,84 @@
+<div class="container-fluid p-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-book me-2"></i>Courses</h2>
+    <button class="btn btn-primary" routerLink="/courses/add">
+      <i class="bi bi-plus-lg me-2"></i>Add New Course
+    </button>
+  </div>
+
+  <!-- Search & Filters -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search courses..."
+            [(ngModel)]="filter.searchTerm"
+            (ngModelChange)="onSearch()"
+          />
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" [(ngModel)]="filter.status" (ngModelChange)="onFilterChange()">
+            <option value="All">All Statuses</option>
+            <option *ngFor="let status of courseStatuses" [value]="status">{{ status }}</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" [(ngModel)]="filter.level" (ngModelChange)="onFilterChange()">
+            <option value="All">All Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-outline-secondary w-100" (click)="resetFilters()">
+            <i class="bi bi-arrow-clockwise me-2"></i>Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Table -->
+  <app-data-table
+    [columns]="columns"
+    [data]="courses"
+    [totalItems]="totalItems"
+    [pageSize]="filter.pageSize"
+    [currentPage]="filter.page"
+    [sortColumn]="filter.sortBy"
+    [sortDirection]="filter.sortDirection"
+    (pageChange)="onPageChange($event)"
+    (sortChange)="onSortChange($event)"
+  >
+    <!-- Actions Template -->
+    <ng-template #actions let-course>
+      <div class="btn-group btn-group-sm">
+        <button class="btn btn-outline-primary" [routerLink]="['/courses', course.id]">
+          <i class="bi bi-eye"></i>
+        </button>
+        <button class="btn btn-outline-warning" [routerLink]="['/courses/edit', course.id]">
+          <i class="bi bi-pencil"></i>
+        </button>
+        <button class="btn btn-outline-danger" (click)="confirmDelete(course)">
+          <i class="bi bi-trash"></i>
+        </button>
+      </div>
+    </ng-template>
+  </app-data-table>
+
+  <!-- Confirm Delete Dialog -->
+  <app-confirm-dialog
+    [visible]="deleteDialogVisible"
+    title="Delete Course"
+    [message]="'Are you sure you want to delete: ' + selectedCourse?.name + '?'"
+    confirmText="Delete"
+    confirmBtnClass="danger"
+    [loading]="isDeleting"
+    (confirmed)="deleteCourse()"
+    (cancelled)="deleteDialogVisible = false"
+  ></app-confirm-dialog>
+</div>

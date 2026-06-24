@@ -1,0 +1,10 @@
+<div class="layout">
+  <app-sidebar [ngClass]="{ open: sidebarOpen }"></app-sidebar>
+  <div class="main-content" [ngClass]="{ expanded: sidebarOpen }">
+    <app-header (toggleSidebar)="toggleSidebar()"></app-header>
+    <main class="content-wrapper">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+  <div class="sidebar-overlay" *ngIf="sidebarOpen" (click)="toggleSidebar()"></div>
+</div>

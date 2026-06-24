@@ -1,0 +1,20 @@
+<div class="toast-container">
+  <div
+    *ngFor="let notification of notificationService.notifications$ | async; trackBy: trackById"
+    class="toast-notification toast-{{ notification.type }}"
+    role="alert">
+    <div class="toast-icon">
+      <i class="bi bi-{{ getIcon(notification.type) }}"></i>
+    </div>
+    <div class="toast-message">
+      {{ notification.message }}
+    </div>
+    <button
+      type="button"
+      class="toast-close"
+      (click)="notificationService.remove(notification.id)">
+      <i class="bi bi-x-lg"></i>
+    </button>
+    <div class="toast-progress" [style.animation-duration]="(notification.duration || 3000) + 'ms'"></div>
+  </div>
+</div>

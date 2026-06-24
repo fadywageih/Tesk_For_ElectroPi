@@ -1,4 +1,5 @@
-import { Course, CourseStatus } from '../models'; // via barrel
+import { CourseStatus } from '../enums';
+import { Course } from '../models'; 
 
 export const MOCK_COURSES: Course[] = [
   {

@@ -1,0 +1,16 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <i class="bi bi-mortarboard-fill"></i>
+    <span class="brand-text">Course Manager</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a
+      *ngFor="let item of menuItems"
+      [routerLink]="item.path"
+      routerLinkActive="active"
+      class="nav-item">
+      <i class="bi {{ item.icon }}"></i>
+      <span>{{ item.label }}</span>
+    </a>
+  </nav>
+</aside>

@@ -1,0 +1,98 @@
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th
+          *ngFor="let col of columns"
+          [style.width]="col.width"
+          [class.sortable]="col.sortable"
+          (click)="col.sortable && onSort(col.key)">
+          <span class="th-content">
+            {{ col.label }}
+            <span class="sort-icons" *ngIf="col.sortable">
+              <i
+                class="bi"
+                [class.bi-chevron-up]="sortColumn === col.key && sortDirection === 'asc'"
+                [class.bi-chevron-down]="sortColumn === col.key && sortDirection === 'desc'"
+                [class.bi-chevron-expand]="sortColumn !== col.key"
+              ></i>
+            </span>
+          </span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of data; trackBy: trackById">
+        <td *ngFor="let col of columns">
+          <!-- Status Column -->
+          <ng-container *ngIf="col.type === 'status'; else notStatus">
+            <app-status-badge [status]="item[col.key]"></app-status-badge>
+          </ng-container>
+
+          <ng-template #notStatus>
+            <!-- Actions Column -->
+            <ng-container *ngIf="col.type === 'actions'; else defaultCell">
+              <ng-container
+                *ngTemplateOutlet="actionTemplate || defaultActions; context: { $implicit: item }">
+              </ng-container>
+            </ng-container>
+
+            <ng-template #defaultCell>
+              <span class="cell-text">{{ item[col.key] }}</span>
+            </ng-template>
+          </ng-template>
+        </td>
+      </tr>
+
+      <!-- Empty State -->
+      <tr *ngIf="data.length === 0">
+        <td [attr.colspan]="columns.length">
+          <app-empty-state
+            message="No courses found"
+            subMessage="Try adjusting your search or filters">
+          </app-empty-state>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Pagination -->
+<div class="pagination-wrapper" *ngIf="totalItems > pageSize">
+  <div class="pagination-info">
+    Showing
+    <strong>{{ (currentPage - 1) * pageSize + 1 }}</strong>
+    –
+    <strong>{{ currentPage * pageSize > totalItems ? totalItems : currentPage * pageSize }}</strong>
+    of
+    <strong>{{ totalItems }}</strong>
+    results
+  </div>
+
+  <nav>
+    <ul class="pagination mb-0">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link" (click)="changePage(currentPage - 1)">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+      </li>
+
+      <li
+        *ngFor="let page of pages"
+        class="page-item"
+        [class.active]="page === currentPage">
+        <button class="page-link" (click)="changePage(page)">{{ page }}</button>
+      </li>
+
+      <li class="page-item" [class.disabled]="currentPage === totalPages">
+        <button class="page-link" (click)="changePage(currentPage + 1)">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<ng-template #defaultActions let-item>
+  <span class="text-muted">—</span>
+</ng-template>
